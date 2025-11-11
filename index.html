@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/material-kit.css" rel="stylesheet">
+  <!-- Updated Google Font to Jersey 20 -->
+<link href="https://fonts.googleapis.com/css2?family=Jersey+20&display=swap" rel="stylesheet">
+<!-- Link to universal navbar styles -->
+<link href="assets/css/navbar.css" rel="stylesheet">
+<!-- Link to external styles.css -->
+<link href="assets/css/styles.css" rel="stylesheet">
+
+  <style>
+    /* 🔹 Estilo base del cuerpo */
+    body {
+      margin: 0;
+      height: 100vh;
+
+      font-family: 'Jersey 20', sans-serif;
+    }
+
+    h1 {
+      margin-top: 15px;
+      margin-bottom: 40px;
+      font-size: 1.5rem; /* Cambia el tamaño según tus necesidades */
+      color: #fff; /* Cambiar el color a blanco */
+      white-space: nowrap; /* Evitar que el texto se divida en varias líneas */
+      overflow: hidden; /* Asegurar que el contenido no se desborde */
+      text-overflow: ellipsis; /* Añadir puntos suspensivos si el texto es demasiado largo */
+    }
+
+    /* Cambiar el color del texto a blanco */
+    .typing-container {
+      color: #fff;
+    }
+
+    .typing-line {
+      color: #fff;
+    }
+
+    /* 🔹 Fondo animado */
+    body {
+      background: linear-gradient(45deg, #2E5EAA, #5B4E77, #593959);
+      background-size: 400% 400%;
+      animation: gradientAnimation 20s ease infinite;
+    }
+
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 🔹 Contenedor del personaje */
+    .character-container {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      z-index: 10;
+
+
+      /* Añadido para centrar el DIV dentro de su columna */
+      margin-left: auto;
+      margin-right: auto;
+
+      /* Animación de flotación */
+      animation: float 4s ease-in-out infinite;
+
+      /* Efecto de zoom-in */
+      opacity: 0;
+      transform: scale(0);
+      animation: zoomIn 1s ease forwards, float 8s ease-in-out infinite;
+      animation-delay: 1s; /* Retraso de 1 segundo */
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0px); }
+      50%  { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes zoomIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Capas del personaje */
+    .charback, .chareyes, .charfront {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+
+    .charback {
+      background-image: url("img/hi/cvhituchuback.png");
+      z-index: 1;
+    }
+
+    .chareyes {
+      background-image: url("img/hi/cvhituchueyes.png");
+      transition: transform 0.05s linear;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .charfront {
+      background-image: url("img/hi/cvhituchufront.png");
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* 🔹 Grupo de botones */
+    .btn-group {
+      margin-top: 40px;
+      display: flex;
+      gap: 15px;      /* Espacio entre botones */
+      justify-content: center;
+    }
+
+    /* Partículas.js estilo */
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .typing-container {
+
+      text-align: center;
+      font-size: 24px;
+      font-family: 'Arial', sans-serif;
+      color: #fff; /* Aseguramos color blanco para el texto */
+    }
+
+
+    .typing-text {
+      display: inline-block; 
+      text-align: left;
+
+    }
+
+    /* --- 2. CAMBIO CSS: Keyframe modificado --- */
+    @keyframes blink {
+      /* 50% { border-color: transparent; } */ /* <-- Se cambió esto */
+      50% { background-color: transparent; } /* <-- Por esto */
+    }
+
+
+    .typing-text::after {
+      content: '';
+      display: inline-block;
+      width: 3px; /* Ancho del cursor */
+      height: 1.1em; /* Altura (un poco más que el texto) */
+      background-color: #fff; /* Color del cursor (blanco) */
+      margin-left: 5px; /* Espacio entre el texto y el cursor */
+      vertical-align: baseline; /* Alinea el cursor con el texto */
+      
+      /* Aplicamos la animación de parpadeo aquí */
+      animation: blink 0.5s step-end infinite;
+    }
+
+    .typing-text.typing-done::after {
+      animation: none; /* Detiene la animación */
+      background-color: #fff; /* Asegura que el cursor quede visible */
+    }
+
+    /* Alinear el texto que se escribe automáticamente al centro */
+    .typing-text {
+      text-align: center;
+      display: block; /* Asegura que el texto ocupe toda la línea */
+      margin: 0 auto; /* Centra el texto horizontalmente */
+    }
+
+    /* Efectos de botones */
+    .btn-primary:hover {
+      opacity:1;
+      animation: nervous-shake 0.2s ease infinite;
+    }
+    
+
+    @keyframes nervous-shake {
+      0% { transform: translateX(0) scale(1); }
+      25% { transform: translateX(-2px) scale(1.1); }
+      50% { transform: translateX(2px) scale(1.1); }
+      75% { transform: translateX(-2px) scale(1.1); }
+      100% { transform: translateX(0) scale(1); }
+    }
+
+    .btn-secondary:hover {
+      animation: sparkle 0.5s ease infinite;
+    }
+
+    @keyframes sparkle {
+      0% { box-shadow: 0 0 5px #ffeb3b, 0 0 10px #ffeb3b; }
+      50% { box-shadow: 0 0 15px #ffeb3b, 0 0 20px #ffeb3b; }
+      100% { box-shadow: 0 0 5px #ffeb3b, 0 0 10px #ffeb3b; }
+    }
+
+    .btn-primary {
+      background-color: #155698;
+      border-color: #155698;
+    }
+
+    .btn-secondary {
+      background-color: #153598;
+      border-color: #153598;
+    }
+
+    /* Efecto explosión */
+    .explosion-particle {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background-color: #ffcc00;
+      border-radius: 50%;
+      animation: explode 1.5s ease-out forwards;
+    }
+
+    @keyframes explode {
+      to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* Ajustes responsivos */
+    @media (max-width: 768px) {
+      .typing-container {
+        margin-bottom: 20px;
+      }
+
+      .character-container {
+        margin-bottom: 20px;
+      }
+
+      .btn-group {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    @media (min-width: 769px) {
+      .typing-container {
+        margin-bottom: 40px;
+      }
+
+      .character-container {
+        margin-bottom: 40px;
+      }
+    }
+
+
+
+
+.navbar .navbar-brand, .navbar .nav-link {
+  color: #fff !important; /* White text color */
+}
+
+.navbar .nav-link:hover {
+  color: #ddd !important; /* Slightly lighter color on hover */
+}
+
+.typing-text {
+    font-family: 'Jersey 20', sans-serif;
+    margin-top: -30px;
+  }
+
+
+.character-container {
+opacity: 0;
+transform: scale(0.8);
+ animation: fadeIn 1s ease forwards;
+}
+
+
+.btn {
+opacity: 0;
+
+animation: fadeIn 1s ease forwards;
+opacity: 1;
+
+}
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+  }
+
+  @keyframes glow {
+    0% { box-shadow: 0 0 5px #e2ff79; }
+    50% { box-shadow: 0 0 20px #e6ffa0; }
+    100% { box-shadow: 0 0 5px #e2ff79; }
+  }
+  </style>
+</head>
+<body>
+  <!-- Include external navbar -->
+<div id="navbar-placeholder"></div>
+
+<script>
+  // Load the external navbar
+  fetch('navbar.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('navbar-placeholder').innerHTML = data;
+    })
+    .catch(error => console.error('Error loading navbar:', error));
+</script>
+
+  <div id="particles-js"></div>
+
+  <div class="container">
+    <div class="row justify-content-center">
+        
+        <div class="col-12 col-md-10 col-lg-8 text-center">
+            
+            <div class="row justify-content-center align-items-center">
+  <div class="col-12 col-md-auto text-center">
+    <a href="trabajo.html" class="btn btn-primary mb-3 mb-md-0">Trabajo</a>
+  </div>
+  <div class="col-12 col-md-auto text-center">
+    <div class="character-container">
+      <div class="charback"></div>
+      <div class="chareyes" id="eyes"></div>
+      <div class="charfront"></div>
+    </div>
+  </div>
+  <div class="col-12 col-md-auto text-center">
+    <a href="hobbies.html" class="btn btn-secondary mt-3 mt-md-0">Hobbies</a>
+  </div>
+</div>
+
+            <div class="typing-container">
+                <span class="typing-text">
+                    ¡Hola! Soy Rafa<br>
+                    Me especializo en crear experiencias únicas.<br>
+                    He trabajado en desarrollo de videojuegos,<br>
+                    aplicaciones web y móviles. <br>
+                    Me encanta el diseño y en mi tiempo libre<br>
+                    soy ilustrador.<br>
+
+                </span>
+            </div>
+
+
+
+
+
+        </div> </div> </div> <script src="assets/js/material-kit.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+  <script>
+    // Configuración de partículas
+    particlesJS('particles-js', {
+      particles: {
+        number: {
+          value: 160,
+          density: {
+            enable: true,
+            value_area: 800
+          }
+        },
+        color: {
+          value: '#ffffff'
+        },
+        shape: {
+          type: 'circle',
+          stroke: {
+            width: 0,
+            color: '#000000'
+          },
+          polygon: {
+            nb_sides: 5
+          },
+          image: {
+            src: 'img/github.svg',
+            width: 100,
+            height: 100
+          }
+        },
+        opacity: {
+          value: 1,
+          random: true,
+          anim: {
+            enable: true,
+            speed: 1,
+            opacity_min: 0,
+            sync: false
+          }
+        },
+        size: {
+          value: 3,
+          random: true,
+          anim: {
+            enable: false,
+            speed: 4,
+            size_min: 0.3,
+            sync: false
+          }
+        },
+        line_linked: {
+          enable: false,
+          distance: 150,
+          color: '#ffffff',
+          opacity: 0.4,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 1,
+          direction: 'none',
+          random: true,
+          straight: false,
+          out_mode: 'out',
+          bounce: false,
+          attract: {
+            enable: false,
+            rotateX: 600,
+            rotateY: 600
+          }
+        }
+      },
+      interactivity: {
+        detect_on: 'canvas',
+        events: {
+          onhover: {
+            enable: true,
+            mode: 'bubble'
+          },
+          onclick: {
+            enable: true,
+            mode: 'repulse'
+          },
+          resize: true
+        },
+        modes: {
+          grab: {
+            distance: 400,
+            line_linked: {
+              opacity: 1
+            }
+          },
+          bubble: {
+            distance: 250,
+            size: 0,
+            duration: 2,
+            opacity: 0,
+            speed: 3
+          },
+          repulse: {
+            distance: 400,
+            duration: 0.4
+          },
+          push: {
+            particles_nb: 4
+          },
+          remove: {
+            particles_nb: 2
+          }
+        }
+      },
+      retina_detect: true
+    });
+
+    // Lógica del personaje
+    const eyes = document.getElementById('eyes');
+    const characterContainer = document.querySelector('.character-container');
+
+    function updateEyeCenter() {
+      const rect = characterContainer.getBoundingClientRect();
+      return {
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2 - 20 // Ajuste vertical fino
+      };
+    }
+    let eyeCenter = updateEyeCenter();
+    const radius = 5;
+    document.addEventListener('mousemove', e => {
+      const dx = e.clientX - eyeCenter.x;
+      const dy = e.clientY - eyeCenter.y;
+      const angle = Math.atan2(dy, dx);
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius;
+      eyes.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    window.addEventListener('resize', () => {
+      eyeCenter = updateEyeCenter();
+    });
+    setTimeout(() => {
+      document.querySelector('.charback').style.backgroundImage = "url('img/sitting/cvsittingtuchuback.png')";
+      document.querySelector('.chareyes').style.backgroundImage = "url('img/sitting/cvsittingtuchueyes.png')";
+      document.querySelector('.charfront').style.backgroundImage = "url('img/sitting/cvsittingtuchufront.png')";
+      setTimeout(() => {
+        const laptop = document.createElement('div');
+        laptop.style.position = 'absolute';
+        laptop.style.width = '200px';
+        laptop.style.height = '150px';
+        laptop.style.backgroundImage = "url('img/sitting/cvsittingtuchufrontlaptop.png')";
+        laptop.style.backgroundSize = 'contain';
+        laptop.style.backgroundRepeat = 'no-repeat';
+        laptop.style.top = '55%';
+        laptop.style.left = '50%';
+        laptop.style.transform = 'translate(-50%, -50%)';
+        laptop.style.zIndex = '5';
+        characterContainer.appendChild(laptop);
+      }, 3000);
+    }, 6000);
+
+    // Efecto de explosión
+    // Controlar si la redirección ocurre inmediatamente o después de la explosión
+    const redirectImmediately = false; // Cambia a true si quieres redirigir inmediatamente
+    const redirectDelay = 500; // Milisegundos antes de redirigir (ajusta este valor)
+
+    document.querySelectorAll('.btn').forEach(button => {
+      button.addEventListener('click', event => {
+        event.preventDefault();
+        const particles = [];
+        const screenWidth = window.innerWidth;
+        const screenHeight = window.innerHeight;
+
+        for (let i = 0; i < 100; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'explosion-particle';
+          const randomX = Math.random() * screenWidth - screenWidth / 2;
+          const randomY = Math.random() * screenHeight - screenHeight / 2;
+          particle.style.setProperty('--x', `${randomX}px`);
+          particle.style.setProperty('--y', `${randomY}px`);
+          particle.style.left = `${event.clientX}px`;
+          particle.style.top = `${event.clientY}px`;
+          document.body.appendChild(particle);
+          particles.push(particle);
+        }
+
+        if (redirectImmediately) {
+          window.location.href = event.target.href; // Redirigir inmediatamente
+        } else {
+          setTimeout(() => {
+            particles.forEach(particle => particle.remove());
+            window.location.href = event.target.href; // Redirigir después del retraso
+          }, redirectDelay); // Usar el tiempo configurado en redirectDelay
+        }
+      });
+    });
+
+
+    /* --- MÁQUINA DE ESCRIBIR --- */
+  document.addEventListener('DOMContentLoaded', () => {
+      const typingElement = document.querySelector('.typing-text');
+      
+      // 1. Guardar el texto original
+      let textToType = typingElement.innerHTML; // Quitamos el .trim() de aquí
+
+      // --- LIMPIEZA DEL TEXTO ---
+      // Reemplazamos <br> seguido de cualquier espacio en blanco (saltos de línea, indentación)
+      // por un solo <br>. Esto elimina el delay de los espacios invisibles.
+      textToType = textToType.replace(/<br>\s+/g, '<br>').trim();
+      
+      // 2. Limpiar el elemento para que empiece vacío
+      typingElement.innerHTML = '';
+      
+      let index = 0;
+      const typingSpeed = 50; // Milisegundos por carácter
+
+      function type() {
+
+          if (index >= textToType.length) {
+              typingElement.classList.add('typing-done');
+              return; // Salir de la función cuando termine
+          }
+
+          // Comprobar si el carácter actual es el inicio de una etiqueta HTML (como <br>)
+          if (textToType[index] === '<') {
+              const tagCloseIndex = textToType.indexOf('>', index);
+              if (tagCloseIndex !== -1) {
+                  // Añadir la etiqueta HTML completa de golpe
+                  typingElement.innerHTML += textToType.substring(index, tagCloseIndex + 1);
+                  index = tagCloseIndex + 1; // Mover el índice al final de la etiqueta
+                  
+
+                  // En lugar de esperar 50ms, llamamos a type() inmediatamente
+                  // para que el carácter después del <br> aparezca al instante.
+                  type(); 
+
+              } else {
+
+                  typingElement.innerHTML += textToType[index];
+                  index++;
+                  setTimeout(type, typingSpeed); // Continuar normal
+              }
+          } else {
+              // Es un carácter normal, añadirlo
+              typingElement.innerHTML += textToType[index];
+              index++;
+              setTimeout(type, typingSpeed); // Esperar 50ms para el siguiente
+          }
+          
+          // (La lógica 'else' que estaba aquí se movió al inicio de la función)
+      }
+
+      // Empezar a escribir después de la animación de zoom-in (1s de 'delay' + 1s de 'anim')
+      setTimeout(type, 2000); // Empezar a escribir después de 2 segundos
+  });
+
+  </script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
